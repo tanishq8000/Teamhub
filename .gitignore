@@ -1,0 +1,60 @@
+# Ignore vendor directories
+/vendor/
+/node_modules/
+/client/node_modules/
+
+# Ignore build artifacts
+/client/dist/
+/client/build/
+*.log
+
+# Ignore environment files
+.env
+.env.local
+.env.production
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore cache and temporary files
+/writable/cache/*
+/writable/logs/*
+/writable/session/*
+!/writable/cache/.htaccess
+!/writable/logs/.htaccess
+!/writable/session/.htaccess
+
+# Ignore uploaded files
+/public/uploads/*
+!/public/uploads/.htaccess
+
+# Ignore database files
+*.sql~
+*.sqlite
+
+# Ignore test coverage
+/coverage/
+/.phpunit.result.cache
+
+# Ignore Docker volumes
+/data/
+
+# Ignore composer setup files
+composer-setup.php
+composer.phar
+
+# Ignore CodeIgniter migration files (not using CI4)
+/app/Database/Migrations/*.php
+
+# Ignore temporary files
+*.tmp
+*.bak
+INSTALL_COMPOSER.md
+

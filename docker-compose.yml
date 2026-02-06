@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  db:
+    image: mysql:8.0
+    container_name: teamhub-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: teamhub
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PASSWORD: secret
+      MYSQL_USER: teamhub_user
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    networks:
+      - teamhub-network
+
+  # PHP/CodeIgniter Backend
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: teamhub-backend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_DATABASE: teamhub
+      DB_USERNAME: teamhub_user
+      DB_PASSWORD: secret
+    networks:
+      - teamhub-network
+
+  # React Frontend
+  frontend:
+    image: node:18-alpine
+    container_name: teamhub-frontend
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./client:/app
+    environment:
+      - VITE_API_URL=http://localhost:8080/api
+    networks:
+      - teamhub-network
+
+  # phpMyAdmin (Optional - for database management)
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: teamhub-phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+    depends_on:
+      - db
+    networks:
+      - teamhub-network
+
+volumes:
+  db_data:
+
+networks:
+  teamhub-network:
+    driver: bridge

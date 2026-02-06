@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamHub - Collaborative Project Tracker</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- App Container -->
+    <div id="app">
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading-overlay hidden">
+            <div class="spinner"></div>
+        </div>
+
+        <!-- Auth View -->
+        <div id="auth-view" class="view">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h1 class="logo">TeamHub</h1>
+                        <p class="tagline">Collaborate. Manage. Succeed.</p>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="login-form" class="auth-form">
+                        <h2>Welcome Back</h2>
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Log In</button>
+                        <p class="form-switch">
+                            Don't have an account?
+                            <a href="#" id="show-signup">Sign up</a>
+                        </p>
+                    </form>
+
+                    <!-- Signup Form -->
+                    <form id="signup-form" class="auth-form hidden">
+                        <h2>Create Account</h2>
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" required placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" required placeholder="••••••••" minlength="6">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sign Up</button>
+                        <p class="form-switch">
+                            Already have an account?
+                            <a href="#" id="show-login">Log in</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view hidden">
+            <!-- Navigation -->
+            <nav class="navbar">
+                <div class="nav-content">
+                    <h1 class="logo">TeamHub</h1>
+                    <div class="nav-actions">
+                        <select id="team-selector" class="team-select">
+                            <option value="">Select Team</option>
+                        </select>
+                        <button id="create-team-btn" class="btn btn-secondary">+ New Team</button>
+                        <button id="logout-btn" class="btn btn-outline">Logout</button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Team Info -->
+                <div id="team-info" class="team-header hidden">
+                    <div>
+                        <h2 id="team-name" class="team-title"></h2>
+                        <p id="team-description" class="team-desc"></p>
+                    </div>
+                    <div class="team-actions">
+                        <button id="invite-member-btn" class="btn btn-secondary">Invite Member</button>
+                        <button id="create-project-btn" class="btn btn-primary">+ New Project</button>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-container" class="projects-grid"></div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state">
+                    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 4v16m8-8H4" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <h3>Get Started</h3>
+                    <p>Create a team or join existing one to start managing projects</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- Project Details Modal -->
+        <div id="project-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="project-modal-title"></h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body" id="project-modal-body"></div>
+            </div>
+        </div>
+
+        <!-- Create/Edit Dialogs -->
+        <div id="dialog-overlay" class="dialog-overlay hidden"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/ui.js"></script>
+    <script src="/assets/js/app.js"></script>
+</body>
+
+</html>
