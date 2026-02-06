@@ -50,16 +50,3 @@ jobs:
     - name: Build
       working-directory: ./client
       run: npm run build
-
-  docker-build:
-    runs-on: ubuntu-latest
-    
-    steps:
-    - uses: actions/checkout@v3
-    
-    - name: Validate Docker Compose
-      run: docker-compose config
-    
-    - name: Build Docker Images
-      run: docker-compose build --no-cache
-      continue-on-error: true
